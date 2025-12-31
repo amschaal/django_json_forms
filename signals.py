@@ -1,5 +1,5 @@
 from django.db.models.signals import pre_delete, post_delete, post_save, pre_save
-from models import Response
+from .models import Response
 from django.dispatch import receiver
 import os
 #@todo: add signal to reset group permissions post_save
@@ -22,4 +22,4 @@ def delete_response(sender,**kwargs):
         try:
             os.rmdir(directory)
         except:
-            print 'Could not delete directory %s, it may not be empty.' % directory
+            print('Could not delete directory %s, it may not be empty.' % directory)

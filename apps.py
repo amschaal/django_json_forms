@@ -5,4 +5,4 @@ class Config(AppConfig):
     verbose_name = "Django Json Forms"
 
     def ready(self):
-        import signals
+        from . import signals
